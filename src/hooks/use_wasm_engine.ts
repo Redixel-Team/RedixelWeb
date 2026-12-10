@@ -13,8 +13,7 @@ const BOOT_SEQUENCE = [
 
 export function useWasmEngine(gameId: string) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const initialized = useRef(false);
-  const abortRef = useRef(false);
+  const runRef = useRef(0);
 
   const [isBooting, setIsBooting] = useState(true);
   const [isError, setIsError] = useState(false);
@@ -22,58 +21,66 @@ export function useWasmEngine(gameId: string) {
   const [bootStep, setBootStep] = useState(0);
   const [progress, setProgress] = useState(0);
 
-  const initWASM = useCallback(async () => {
-    try {
-      initialized.current = true;
-      const gameFolder = gameId.toLowerCase();
-      const cacheBuster = Date.now();
+  const initWASM = useCallback(
+    async (isCurrent: () => boolean) => {
+      try {
+        const gameFolder = gameId.toLowerCase();
+        const cacheBuster = Date.now();
 
-      const basePath = `/static/${gameFolder}/${gameFolder}`;
-      const wasmModule = await import(`${basePath}.js?t=${cacheBuster}`);
-      await wasmModule.default(`${basePath}_bg.wasm?t=${cacheBuster}`);
+        const basePath = `/static/${gameFolder}/${gameFolder}`;
+        const wasmModule = await import(`${basePath}.js?t=${cacheBuster}`);
+        if (!isCurrent()) return;
+        await wasmModule.default(`${basePath}_bg.wasm?t=${cacheBuster}`);
 
-      if (!abortRef.current) {
-        setIsBooting(false);
-        if (canvasRef.current) canvasRef.current.focus();
+        if (isCurrent()) {
+          setIsBooting(false);
+          if (canvasRef.current) canvasRef.current.focus();
+        }
+      } catch (err) {
+        console.error(`Failed to initialize WASM module:`, err);
+        if (isCurrent()) setIsError(true);
       }
-    } catch (err) {
-      console.error(`Failed to initialize WASM module:`, err);
-      if (!abortRef.current) setIsError(true);
-    }
-  }, [gameId]);
+    },
+    [gameId],
+  );
 
-  const runBootSequence = useCallback(async () => {
-    for (let i = 0; i < BOOT_SEQUENCE.length; i++) {
-      if (abortRef.current) return;
+  const runBootSequence = useCallback(
+    async (isCurrent: () => boolean) => {
+      for (let i = 0; i < BOOT_SEQUENCE.length; i++) {
+        if (!isCurrent()) return;
 
-      const step = BOOT_SEQUENCE[i];
+        const step = BOOT_SEQUENCE[i];
 
-      if (step.delay > 0) {
-        await new Promise((r) => setTimeout(r, step.delay));
+        if (step.delay > 0) {
+          await new Promise((r) => setTimeout(r, step.delay));
+        }
+
+        if (!isCurrent()) return;
+
+        setBootStep(i);
+        setProgress(step.progress);
       }
 
-      if (abortRef.current) return;
+      await new Promise((r) => setTimeout(r, 400));
+      if (!isCurrent()) return;
 
-      setBootStep(i);
-      setProgress(step.progress);
-    }
-
-    await new Promise((r) => setTimeout(r, 400));
-    if (abortRef.current) return;
-
-    await initWASM();
-  }, [initWASM]);
+      await initWASM(isCurrent);
+    },
+    [initWASM],
+  );
 
   useLayoutEffect(() => guardBodyFromWasmStyles(), []);
 
   useEffect(() => {
+    const run = ++runRef.current;
+    const isCurrent = () => runRef.current === run;
     const originalConsoleError = console.error;
     const controller = new AbortController();
 
     console.error = (...args) => {
       originalConsoleError(...args);
 
-      if (!abortRef.current) {
+      if (isCurrent()) {
         setIsError(true);
         setIsBooting(false);
       }
@@ -82,7 +89,7 @@ export function useWasmEngine(gameId: string) {
     const handleGlobalCrash = (event: Event) => {
       originalConsoleError('Engine crashed asynchronously:', event);
 
-      if (!abortRef.current) {
+      if (isCurrent()) {
         setIsError(true);
         setIsBooting(false);
       }
@@ -91,14 +98,10 @@ export function useWasmEngine(gameId: string) {
     window.addEventListener('error', handleGlobalCrash, { signal: controller.signal });
     window.addEventListener('unhandledrejection', handleGlobalCrash, { signal: controller.signal });
 
-    if (!initialized.current) {
-      abortRef.current = false;
-      runBootSequence();
-    }
+    runBootSequence(isCurrent);
 
     return () => {
-      abortRef.current = true;
-      initialized.current = false;
+      runRef.current++;
       console.error = originalConsoleError;
       controller.abort();
     };
