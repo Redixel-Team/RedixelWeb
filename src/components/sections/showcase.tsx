@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import VideogameAsset from '#/assets/videogame_asset.svg?react';
 import { ExampleOverlay } from '#/components/ui/example_overlay.tsx';
 import { GlitchSlices, GlitchText, GlitchTextButton } from '#/components/ui/glitch_text.tsx';
@@ -14,6 +14,22 @@ export function Showcase() {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const activeGameMeta = GAMES.find((game) => game.id === activeGame?.id);
+
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('play')?.toLowerCase();
+    const game = GAMES.find((candidate) => candidate.id === requested);
+    if (!game) return;
+
+    setActiveGame(game);
+    setIsExpanded(true);
+  }, [GAMES]);
+
+  const handleClose = () => {
+    setIsExpanded(false);
+    if (window.location.search) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+    }
+  };
 
   const handleSelectGame = (game: GameManifest) => {
     if (activeGame?.id === game.id) return;
@@ -107,7 +123,7 @@ export function Showcase() {
 
       <ExampleOverlay
         open={isExpanded}
-        onClose={() => setIsExpanded(false)}
+        onClose={handleClose}
         title={activeGameMeta ? `MODULE: ${activeGameMeta.title.toUpperCase()}` : 'MODULE'}
       >
         {isExpanded && activeGame ? (
