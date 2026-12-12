@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { startEngine, stopEngine } from '#/lib/wasm_engine.ts';
 import { guardBodyFromWasmStyles } from '#/lib/wasm_styles.ts';
 
 const BOOT_SEQUENCE = [
@@ -14,7 +15,7 @@ const BOOT_SEQUENCE = [
 /** The event the engine sends the window when it stops over a fatal error, the message its `detail`. */
 const FATAL_EVENT = 'redixel-fatal';
 
-export function useWasmEngine(gameId: string) {
+export function useWasmEngine(gameId: string, version?: string) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const runRef = useRef(0);
 
@@ -27,24 +28,22 @@ export function useWasmEngine(gameId: string) {
   const initWASM = useCallback(
     async (isCurrent: () => boolean) => {
       try {
-        const gameFolder = gameId.toLowerCase();
-        const cacheBuster = Date.now();
-
-        const basePath = `/static/${gameFolder}/${gameFolder}`;
-        const wasmModule = await import(`${basePath}.js?t=${cacheBuster}`);
-        if (!isCurrent()) return;
-        await wasmModule.default(`${basePath}_bg.wasm?t=${cacheBuster}`);
-
-        if (isCurrent()) {
-          setIsBooting(false);
-          if (canvasRef.current) canvasRef.current.focus();
+        const game = await startEngine(gameId, version, isCurrent);
+        if (!game) return;
+        if (!isCurrent()) {
+          stopEngine(game);
+          return;
         }
+
+        setIsBooting(false);
+        if (canvasRef.current) canvasRef.current.focus();
+        return game;
       } catch (err) {
         console.error(`Failed to initialize WASM module:`, err);
         if (isCurrent()) setIsError(true);
       }
     },
-    [gameId],
+    [gameId, version],
   );
 
   const runBootSequence = useCallback(
@@ -67,7 +66,7 @@ export function useWasmEngine(gameId: string) {
       await new Promise((r) => setTimeout(r, 400));
       if (!isCurrent()) return;
 
-      await initWASM(isCurrent);
+      return initWASM(isCurrent);
     },
     [initWASM],
   );
@@ -102,11 +101,12 @@ export function useWasmEngine(gameId: string) {
       { signal: controller.signal },
     );
 
-    runBootSequence(isCurrent);
+    const booted = runBootSequence(isCurrent);
 
     return () => {
       runRef.current++;
       controller.abort();
+      booted.then((game) => game && stopEngine(game));
     };
   }, [runBootSequence]);
 

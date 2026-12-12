@@ -185,7 +185,7 @@ export function CrtMonitor({ activeGame, isLoading, variant = 'inline', onPlay }
 
             <div className='relative z-50 flex h-full w-full flex-col items-center justify-center'>
               {isImmersive && activeGame ? (
-                <WasmRunner gameId={activeGame.id} />
+                <WasmRunner gameId={activeGame.id} version={activeGame.version} />
               ) : (
                 <Fragment>
                   {!activeGame && !isLoading && (
