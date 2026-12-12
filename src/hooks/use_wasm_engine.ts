@@ -11,6 +11,9 @@ const BOOT_SEQUENCE = [
   { text: 'SYSTEM READY. INITIATING...', delay: 400, progress: 100 },
 ];
 
+/** The event the engine sends the window when it stops over a fatal error, the message its `detail`. */
+const FATAL_EVENT = 'redixel-fatal';
+
 export function useWasmEngine(gameId: string) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const runRef = useRef(0);
@@ -74,35 +77,35 @@ export function useWasmEngine(gameId: string) {
   useEffect(() => {
     const run = ++runRef.current;
     const isCurrent = () => runRef.current === run;
-    const originalConsoleError = console.error;
     const controller = new AbortController();
 
-    console.error = (...args) => {
-      originalConsoleError(...args);
-
+    const fail = () => {
       if (isCurrent()) {
         setIsError(true);
         setIsBooting(false);
       }
     };
 
-    const handleGlobalCrash = (event: Event) => {
-      originalConsoleError('Engine crashed asynchronously:', event);
-
-      if (isCurrent()) {
-        setIsError(true);
-        setIsBooting(false);
-      }
-    };
-
-    window.addEventListener('error', handleGlobalCrash, { signal: controller.signal });
-    window.addEventListener('unhandledrejection', handleGlobalCrash, { signal: controller.signal });
+    window.addEventListener(
+      FATAL_EVENT,
+      (event: Event) => {
+        console.error('Engine stopped:', (event as CustomEvent<string>).detail);
+        fail();
+      },
+      { signal: controller.signal },
+    );
+    window.addEventListener(
+      'error',
+      (event: ErrorEvent) => {
+        if (event.error instanceof WebAssembly.RuntimeError) fail();
+      },
+      { signal: controller.signal },
+    );
 
     runBootSequence(isCurrent);
 
     return () => {
       runRef.current++;
-      console.error = originalConsoleError;
       controller.abort();
     };
   }, [runBootSequence]);
