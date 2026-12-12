@@ -3,10 +3,11 @@ import { useWasmEngine } from '#/hooks/use_wasm_engine.ts';
 
 type WasmRunnerProps = {
   gameId: string;
+  version?: string;
 };
 
-export function WasmRunner({ gameId }: WasmRunnerProps) {
-  const { bootSequenceText, canvasRef, isBooting, isError, progress } = useWasmEngine(gameId);
+export function WasmRunner({ gameId, version }: WasmRunnerProps) {
+  const { bootSequenceText, canvasRef, isBooting, isError, progress } = useWasmEngine(gameId, version);
 
   if (isError) {
     return (
