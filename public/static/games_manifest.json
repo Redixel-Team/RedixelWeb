@@ -6,7 +6,8 @@
     "tags": [
       "Input",
       "2D_Collision"
-    ]
+    ],
+    "version": "2fab62341a68173c"
   },
   {
     "id": "shooter",
@@ -16,7 +17,8 @@
       "Physics",
       "Particles",
       "Top-Down"
-    ]
+    ],
+    "version": "e15c36c958986505"
   },
   {
     "id": "sprite",
@@ -26,7 +28,8 @@
       "3D",
       "Rendering",
       "Textures"
-    ]
+    ],
+    "version": "05bf7e50762ed393"
   },
   {
     "id": "triangle",
@@ -35,7 +38,8 @@
     "tags": [
       "2D",
       "Rendering"
-    ]
+    ],
+    "version": "a41c169ef7367492"
   },
   {
     "id": "triangle_3d",
@@ -45,6 +49,18 @@
       "3D",
       "Math",
       "Projection"
-    ]
+    ],
+    "version": "6ccbeed26a1088bf"
+  },
+  {
+    "id": "voidstrike",
+    "title": "Voidstrike",
+    "description": "A roguelite space shooter: three ships, 25 waves, five bosses, and weapons to fuse, drawn and heard like an old arcade machine.",
+    "tags": [
+      "Roguelite",
+      "Pixel Art",
+      "Space"
+    ],
+    "version": "fce99cfa450c8ad8"
   }
 ]

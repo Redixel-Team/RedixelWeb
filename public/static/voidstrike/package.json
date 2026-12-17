@@ -1,0 +1,15 @@
+{
+  "name": "voidstrike",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "voidstrike_bg.wasm",
+    "voidstrike.js",
+    "voidstrike.d.ts"
+  ],
+  "main": "voidstrike.js",
+  "types": "voidstrike.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
