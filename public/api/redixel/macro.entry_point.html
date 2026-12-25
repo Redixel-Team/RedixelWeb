@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Generates every platform entry point for a `Game`, plus the `fn main()` the native binary calls."><title>entry_point in redixel - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-020b02a2.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="redixel" data-themes="" data-resource-suffix="" data-rustdoc-version="1.101.0 (4fe83d837 2026-12-22)" data-channel="1.101.0" data-search-js="search-835b9732.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-b2682d9c.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc macro"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">entry_point</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../redixel/index.html">redixel</a><span class="version">0.8.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">entry_<wbr>point</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#short-form" title="Short form">Short form</a></li><li><a href="#named-form" title="Named form">Named form</a></li><li><a href="#fatal-errors" title="Fatal errors">Fatal errors</a></li><li><a href="#generated-items" title="Generated items">Generated items</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate redixel</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">redixel</a></div><h1>Macro <span class="macro">entry_<wbr>point</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/redixel/entry_point.rs.html#120-241">Source</a> </span></div><pre class="rust item-decl"><code>macro_rules! entry_point {
+    (@opts { $game:expr } { $config:expr } { $($desktop:path)? } { $tag:expr } config: $new:expr $(, $($rest:tt)*)?) =&gt; { ... };
+    (@opts { $game:expr } { $config:expr } { $($desktop:path)? } { $tag:expr } desktop: $new:path $(, $($rest:tt)*)?) =&gt; { ... };
+    (@opts { $game:expr } { $config:expr } { $($desktop:path)? } { $tag:expr } log_tag: $new:expr $(, $($rest:tt)*)?) =&gt; { ... };
+    (@opts { $game:expr } { $config:expr } { $($desktop:path)? } { $tag:expr } $(,)?) =&gt; { ... };
+    (@opts { $($game:tt)* } { $($config:tt)* } { $($desktop:tt)* } { $($tag:tt)* } $($unexpected:tt)+) =&gt; { ... };
+    (@desktop { $game:expr } { $config:expr } { }) =&gt; { ... };
+    (@desktop { $game:expr } { $config:expr } { $desktop:path }) =&gt; { ... };
+    (@entries { $game:expr } { $config:expr } { $tag:expr }) =&gt; { ... };
+    (game: $game:expr $(, $($opts:tt)*)?) =&gt; { ... };
+    ($game:expr $(,)?) =&gt; { ... };
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Generates every platform entry point for a <a href="prelude/trait.Game.html" title="trait redixel::prelude::Game"><code>Game</code></a>,
+plus the <code>fn main()</code> the native binary calls.</p>
+<p>One invocation at the root of a game’s <code>lib.rs</code> replaces the four
+<code>#[cfg]</code>-gated functions the platform loaders expect — <code>desktop_main</code>, the
+unmangled <code>android_main</code> the native-activity glue resolves by symbol, the
+<code>extern "C" ios_main</code> an Xcode target is pointed at, and the
+<code>#[wasm_bindgen(start)]</code> function the browser runs on module instantiation —
+along with the logger each installs first. The binary target shrinks to
+<code>fn main() { my_game::main(); }</code>.</p>
+<h2 id="short-form"><a class="doc-anchor" href="#short-form">§</a>Short form</h2>
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="macro">redixel::entry_point!</span>(MyGame::new());</code></pre></div><h2 id="named-form"><a class="doc-anchor" href="#named-form">§</a>Named form</h2>
+<p><code>game:</code> comes first; the rest are optional and may appear in any order.</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="macro">redixel::entry_point!</span> {
+    game: preset::client(),
+    config: preset::config(),
+    desktop: native::run,
+    log_tag: <span class="string">"MY_GAME"</span>,
+}</code></pre></div>
+<ul>
+<li><code>config:</code> — the <a href="prelude/struct.RuntimeConfig.html" title="struct redixel::prelude::RuntimeConfig"><code>RuntimeConfig</code></a> to run
+with, defaulting to <a href="fn.build_config.html" title="fn redixel::build_config"><code>build_config()</code></a>. It and <code>game:</code>
+are expanded <em>inside</em> each entry point rather than evaluated once, so both
+may name items that exist only on the platform compiling them.</li>
+<li><code>desktop:</code> — path to a <code>fn() -&gt; Result&lt;(), RedixelError&gt;</code> replacing the
+desktop run step, called with the logger already installed; <code>game:</code> and
+<code>config:</code> then become that function’s business. This is for anything
+argv-dependent, such as choosing between hosting a server and joining one.</li>
+<li><code>log_tag:</code> — the Android logcat tag, defaulting to <code>"REDIXEL_ENGINE"</code>.</li>
+</ul>
+<h2 id="fatal-errors"><a class="doc-anchor" href="#fatal-errors">§</a>Fatal errors</h2>
+<p>Every entry logs an error that stops the engine, through the logger it
+installed. In a browser the page also hears of it: an error before the
+engine’s loop is up rejects the module’s initialisation, and any later one,
+such as no GPU adapter being found, or a panic, dispatches a <a href="../redixel_runtime/runtime/constant.FATAL_EVENT.html" title="constant redixel_runtime::runtime::FATAL_EVENT"><code>FATAL_EVENT</code></a> on the window,
+its <code>detail</code> the message, so a page can tell a fatal error from any other
+line in the console.</p>
+<h2 id="generated-items"><a class="doc-anchor" href="#generated-items">§</a>Generated items</h2>
+<p><code>desktop_main</code> (desktop), <code>ios_main</code> (iOS), <code>android_main</code> (Android),
+<code>wasm_main</code> (browser), and <code>main</code> on every target. The browser’s module
+also exports <code>shutdown</code>, which stops the engine and returns a promise that
+settles once it has, and <code>restart</code>, which starts it again afterwards, so
+that a page can show one game after another without loading any twice. <code>main</code> exits with status
+<code>1</code> when <code>desktop_main</code> fails and does nothing elsewhere, since Android, iOS
+and the browser enter through their exported symbol instead.</p>
+<p>Invoke this <strong>once per crate</strong> — a second invocation collides on <code>main</code>,
+<code>desktop_main</code> and the two unmangled symbols.</p>
+</div></details></section></div></main></body></html>

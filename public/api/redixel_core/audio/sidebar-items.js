@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["MAX_PITCH","MIN_PITCH"],"enum":["AudioChannel"],"fn":["clamp_fade","clamp_pitch","clamp_volume"],"struct":["AudioConfig","MusicOptions","NoOpAudio","SoundId"],"trait":["AudioManager"]};

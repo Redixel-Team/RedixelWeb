@@ -7,7 +7,7 @@
       "Input",
       "2D_Collision"
     ],
-    "version": "2fab62341a68173c"
+    "version": "bab80b6209de5b09"
   },
   {
     "id": "shooter",
@@ -18,18 +18,18 @@
       "Particles",
       "Top-Down"
     ],
-    "version": "e15c36c958986505"
+    "version": "ebdb7b40809bb524"
   },
   {
     "id": "sprite",
     "title": "Sprite",
-    "description": "A texture pipeline test: a PNG-mapped crate spinning head-on, its faces UV-mapped and resolved by the depth buffer.",
+    "description": "Tinted 2D sprites, one animated from a spritesheet, drawn over a textured crate spinning in experimental 3D.",
     "tags": [
+      "2D",
       "3D",
-      "Rendering",
       "Textures"
     ],
-    "version": "05bf7e50762ed393"
+    "version": "60eeb3c0ca851c62"
   },
   {
     "id": "triangle",
@@ -39,28 +39,17 @@
       "2D",
       "Rendering"
     ],
-    "version": "a41c169ef7367492"
+    "version": "93912b0ffaee391f"
   },
   {
     "id": "triangle_3d",
     "title": "Triangle 3D",
-    "description": "A rotating 3D tetrahedron demonstrating perspective projection, depth-buffered occlusion, and 3D transformations.",
+    "description": "Experimental 3D: a rotating, unlit tetrahedron demonstrating perspective projection and depth-buffered occlusion.",
     "tags": [
       "3D",
       "Math",
       "Projection"
     ],
-    "version": "6ccbeed26a1088bf"
-  },
-  {
-    "id": "voidstrike",
-    "title": "Voidstrike",
-    "description": "A roguelite space shooter: three ships, 25 waves, five bosses, and weapons to fuse, drawn and heard like an old arcade machine.",
-    "tags": [
-      "Roguelite",
-      "Pixel Art",
-      "Space"
-    ],
-    "version": "fce99cfa450c8ad8"
+    "version": "b497f1eb5b13d8a3"
   }
 ]

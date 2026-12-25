@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ScaleFilter","ScaleMode"],"struct":["InternalResolution","Viewport"]};

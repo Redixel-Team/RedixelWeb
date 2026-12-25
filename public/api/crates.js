@@ -1,0 +1,2 @@
+window.ALL_CRATES = [{"c":"redixel"},{"c":"redixel_audio"},{"c":"redixel_core"},{"c":"redixel_math"},{"c":"redixel_net"},{"c":"redixel_platform"},{"c":"redixel_profile"},{"c":"redixel_renderer"},{"c":"redixel_runtime"}];
+//{"start":21,"fragment_lengths":[15,22,21,21,20,25,24,25,24]}

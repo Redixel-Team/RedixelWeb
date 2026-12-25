@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DEFAULT_PRESENT_SPIN"],"struct":["Batch2d","GlobalUniforms","Layers","QuadInstance","Renderer","RendererConfig","Vertex"]};

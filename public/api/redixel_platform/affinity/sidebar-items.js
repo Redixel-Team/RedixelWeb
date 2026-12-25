@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["keep_current_thread_off_gpu_irq_cpus"]};

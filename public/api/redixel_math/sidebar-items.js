@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["color","mat4","vec2","vec3"]};

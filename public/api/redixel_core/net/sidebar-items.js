@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["SERVER_ID"],"enum":["ConnectError","NetworkChannel","NetworkEvent"],"fn":["certificate_code","parse_certificate_code"],"struct":["NoOpNetwork","SequenceBuffer"],"trait":["NetworkManager"],"type":["ClientId"]};

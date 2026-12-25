@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["InputSource","KeyCode","KeyState","MouseButton","TouchPhase"],"struct":["Touch","TouchId"],"trait":["InputAction"]};
