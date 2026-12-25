@@ -4,7 +4,7 @@
 
 Redixel Web is the official frontend and interactive playground for the [Redixel Game Engine](https://github.com/Redixel-Team/Redixel).
 
-The primary goal of this repository is to demonstrate Redixel's cross-platform 2D & 3D capabilities by running its native Rust games directly in the browser using **WebAssembly (WASM)** and **WebGPU**. It features a dynamic, CRT-themed UI that automatically catalogs and runs engine examples.
+The primary goal of this repository is to demonstrate Redixel's cross-platform 2D capabilities, with experimental 3D, by running its native Rust games directly in the browser using **WebAssembly (WASM)** and **WebGPU**. It features a dynamic, CRT-themed UI that automatically catalogs and runs engine examples.
 
 ## How It Works
 

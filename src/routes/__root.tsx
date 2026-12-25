@@ -11,7 +11,7 @@ export const Route = createRootRoute({
       { title: 'Redixel' },
       {
         name: 'description',
-        content: 'The 2D & 3D Game Engine built in Rust. Safe, Fast, and Cross-Platform.',
+        content: 'The 2D Game Engine built in Rust, with experimental 3D. Safe, Fast, and Cross-Platform.',
       },
       { name: 'theme-color', content: '#131317' },
     ],
